@@ -5,6 +5,8 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 import MobileApps from './pages/MobileApps';
 import RPSPrivacy from './pages/RPSPrivacy';
+import SortaPrivacy from './pages/SortaPrivacy';
+import SortaSupport from './pages/SortaSupport';
 
 function App() {
   return (
@@ -17,6 +19,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/mobile-apps" element={<MobileApps />} />
             <Route path="/mobile-apps/rps/privacy" element={<RPSPrivacy />} />
+            <Route path="/mobile-apps/sorta/privacy" element={<SortaPrivacy />} />
+            <Route path="/mobile-apps/sorta/support" element={<SortaSupport />} />
           </Routes>
         </main>
         <Footer />

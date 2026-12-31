@@ -33,6 +33,26 @@ const MobileApps = () => {
       ],
       platforms: ['iOS'],
     },
+    {
+      id: 'sorta',
+      name: 'Sorta: File Organizer',
+      tagline: 'Tidy files, the easy way',
+      description: 'Sorta looks through the folders you choose, suggests better file names and folders, and moves and renames files only after you approve a preview. Every change can be undone, nothing is ever deleted, and everything runs on your device.',
+      icon: '/apps/sorta/app-icon.png',
+      appStoreUrl: null,
+      privacyUrl: '/mobile-apps/sorta/privacy',
+      supportUrl: '/mobile-apps/sorta/support',
+      screenshots: [],
+      features: [
+        'Suggests better names and folders',
+        'Preview before anything changes',
+        'Undo any change from History',
+        'Never deletes your files',
+        'Works in iCloud Drive and on your device',
+        'Private: nothing leaves your device',
+      ],
+      platforms: ['iOS'],
+    },
   ];
 
   return (
@@ -88,27 +108,38 @@ const MobileApps = () => {
 
                   {/* Action Buttons */}
                   <div className="flex flex-wrap gap-4">
-                    <a
-                      href={app.appStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary inline-flex items-center gap-2"
-                    >
-                      <Download size={20} />
-                      Download on App Store
-                    </a>
+                    {app.appStoreUrl && (
+                      <a
+                        href={app.appStoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary inline-flex items-center gap-2"
+                      >
+                        <Download size={20} />
+                        Download on App Store
+                      </a>
+                    )}
                     <Link
                       to={app.privacyUrl}
                       className="btn-secondary inline-flex items-center gap-2"
                     >
                       Privacy Policy
                     </Link>
+                    {app.supportUrl && (
+                      <Link
+                        to={app.supportUrl}
+                        className="btn-secondary inline-flex items-center gap-2"
+                      >
+                        Support
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Screenshots Carousel */}
+            {app.screenshots.length > 0 && (
             <div className="mb-8">
               <h3 className="text-2xl font-bold text-white mb-6">Screenshots</h3>
               <div className="overflow-x-auto pb-4">
@@ -131,6 +162,7 @@ const MobileApps = () => {
                 </div>
               </div>
             </div>
+            )}
 
             {/* Features Grid */}
             <div className="glass-effect rounded-2xl p-8">
